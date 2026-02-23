@@ -1,65 +1,89 @@
-import Image from "next/image";
+'use client';
+// ============================================================
+// Dividendly - Main Application Page
+// ============================================================
+import { usePortfolio } from '@/lib/portfolio-context';
+import Header from '@/components/layout/header';
+import MobileNav from '@/components/layout/mobile-nav';
+import PortfolioTab from '@/components/portfolio/portfolio-tab';
+import TopInvestmentsTab from '@/components/top-investments/top-investments-tab';
+import RealResultsTab from '@/components/real-results/real-results-tab';
+import SimulatorTab from '@/components/simulator/simulator-tab';
+import AcademyTab from '@/components/academy/academy-tab';
+import StockAnalysisDialog from '@/components/analysis/stock-analysis-dialog';
+import Toast from '@/components/ui/toast';
+import { Briefcase, Trophy, BarChart3, Calculator, GraduationCap } from 'lucide-react';
+
+const tabs = [
+  { id: 'portfolio', label: 'Mi Cartera', icon: Briefcase },
+  { id: 'top', label: 'Top Inversiones', icon: Trophy },
+  { id: 'results', label: 'Resultado Real', icon: BarChart3 },
+  { id: 'simulator', label: 'Simulador', icon: Calculator },
+  { id: 'academy', label: 'Academy', icon: GraduationCap },
+];
 
 export default function Home() {
+  const { activeTab, setActiveTab, theme } = usePortfolio();
+  const isDark = theme === 'dark';
+
+  const renderActiveTab = () => {
+    switch (activeTab) {
+      case 'portfolio': return <PortfolioTab />;
+      case 'top': return <TopInvestmentsTab />;
+      case 'results': return <RealResultsTab />;
+      case 'simulator': return <SimulatorTab />;
+      case 'academy': return <AcademyTab />;
+      default: return <PortfolioTab />;
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={`min-h-screen transition-colors ${isDark ? 'bg-[#1A202C] text-[#E2E8F0]' : 'bg-[#F7FAFC] text-[#1A202C]'
+      }`}>
+      <Header />
+
+      {/* Desktop Tab Navigation */}
+      <nav className={`hidden md:block border-b sticky top-[57px] z-40 backdrop-blur-xl ${isDark ? 'bg-[#1A202C]/95 border-[#4A5568]' : 'bg-[#F7FAFC]/95 border-[#E2E8F0]'
+        }`}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex gap-1">
+            {tabs.map(tab => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative flex items-center gap-2 px-5 py-3.5 text-sm font-medium transition-all ${isActive
+                    ? 'text-[#5BCC8A]'
+                    : isDark
+                      ? 'text-[#A0AEC0] hover:text-white'
+                      : 'text-[#718096] hover:text-[#1A202C]'
+                    }`}
+                >
+                  <Icon size={16} />
+                  {tab.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#5BCC8A] to-[#06BCC1] rounded-full" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-6">
+        {renderActiveTab()}
       </main>
+
+      {/* Mobile Navigation */}
+      <MobileNav />
+
+      {/* Global Components */}
+      <StockAnalysisDialog />
+      <Toast />
     </div>
   );
 }
