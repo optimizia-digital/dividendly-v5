@@ -135,7 +135,7 @@ export default function TopInvestmentsTab() {
                             { key: 'portfolio' as const, label: '% Cartera', desc: 'Equilibrio de peso en cartera' },
                             { key: 'dividend' as const, label: 'Dividendo', desc: 'Rentabilidad por dividendo' },
                             { key: 'sector' as const, label: 'Sector', desc: 'Diversificación sectorial' },
-                            { key: 'trend' as const, label: 'Tendencia', desc: 'Momentum de precio' },
+                            { key: 'trend' as const, label: 'Tendencia', desc: 'Oportunidad de compra por caída' },
                         ]).map(item => (
                             <div key={item.key}>
                                 <div className="flex justify-between items-center mb-1.5">
@@ -347,7 +347,7 @@ export default function TopInvestmentsTab() {
                                     <div>
                                         <p className="text-sm font-semibold">Tendencia</p>
                                         <p className={`text-sm ${isDark ? 'text-[#A0AEC0]' : 'text-[#718096]'}`}>
-                                            Valora el momento de compra: empresas con crecimiento sólido a largo plazo y correcciones recientes que las hacen atractivas.
+                                            Valora la oportunidad de compra: las empresas que más han caído puntúan mejor, ya que se pueden comprar a un precio más bajo y atractivo.
                                         </p>
                                     </div>
                                 </div>

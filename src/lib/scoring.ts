@@ -71,7 +71,8 @@ export function scoreStocks(
         const portfolioScore = calculatePortfolioScore(stock, stocks);
         const dividendFinalScore = stock.dividendScore;
         const sectorScore = calculateSectorScore(stock, stocks);
-        const trendFinalScore = stock.trendScore;
+        // Inverted: stocks that have dropped more (lower trendScore) are better buying opportunities
+        const trendFinalScore = 100 - stock.trendScore;
 
         const weightedSum =
             portfolioScore * factors.portfolio +
