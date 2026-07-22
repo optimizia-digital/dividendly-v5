@@ -50,7 +50,12 @@ export async function updateSession(request: NextRequest) {
         !user &&
         !request.nextUrl.pathname.startsWith('/login') &&
         !request.nextUrl.pathname.startsWith('/auth') &&
-        !request.nextUrl.pathname.startsWith('/api')
+        !request.nextUrl.pathname.startsWith('/api') &&
+        !request.nextUrl.pathname.startsWith('/manifest') &&
+        !request.nextUrl.pathname.startsWith('/favicon') &&
+        !request.nextUrl.pathname.startsWith('/icon-') &&
+        !request.nextUrl.pathname.startsWith('/apple-touch-icon') &&
+        !request.nextUrl.pathname.startsWith('/logo')
     ) {
         // no user, potentially respond by redirecting the user to the login page
         const url = request.nextUrl.clone()
